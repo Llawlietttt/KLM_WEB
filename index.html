@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Psychology Quiz</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body
+    class="bg-gradient-to-br from-gray-950 via-gray-900 to-black text-white flex items-center justify-center min-h-screen p-5"
+  >
+
+    <!-- CARD -->
+    <div class="bg-white/5 backdrop-blur-lg border border-white/10 shadow-2xl p-8 rounded-2xl w-[520px] text-center transition-all duration-300">
+
+      <!-- TITLE -->
+      <h1 class="text-3xl font-bold mb-6 tracking-wide">
+        🧠 Psychology Quiz
+      </h1>
+
+      <!-- QUESTION -->
+      <p id="question" class="mb-6 font-semibold text-lg text-gray-200"></p>
+
+      <!-- OPTIONS -->
+      <div id="options" class="space-y-3"></div>
+
+      <!-- RESULT -->
+      <p id="result" class="mt-6 font-bold text-lg"></p>
+
+      <!-- SCORE -->
+      <p id="score" class="mt-2 text-gray-400"></p>
+
+    </div>
+
+    <script>
+      let index = 0;
+      let score = 0;
+
+      const quiz = [
+        { q: "Psikologi mempelajari tentang?", a: ["Benda mati", "Perilaku manusia", "Planet"], correct: 1 },
+        { q: "Tokoh psikoanalisis terkenal?", a: ["Sigmund Freud", "Newton", "Einstein"], correct: 0 },
+        { q: "Kondisi emosi stabil disebut?", a: ["Neurotik", "Stabilitas emosi", "Halusinasi"], correct: 1 },
+        { q: "Bagian otak untuk emosi?", a: ["Cerebellum", "Amigdala", "Medula"], correct: 1 },
+        { q: "Behaviorisme fokus pada?", a: ["Perilaku", "Mimpi", "Astrologi"], correct: 0 },
+        { q: "Siapa B.F. Skinner?", a: ["Behaviorist", "Astronom", "Ahli kimia"], correct: 0 },
+        { q: "Self-esteem artinya?", a: ["Harga diri", "Kecerdasan", "Daya tahan"], correct: 0 },
+        { q: "Stres berlebihan disebut?", a: ["Distress", "Eustress", "Relax"], correct: 0 },
+        { q: "Motivasi berasal dari?", a: ["Dorongan", "Tidur", "Makan"], correct: 0 },
+        { q: "Psikologi kognitif fokus pada?", a: ["Proses berpikir", "Otot", "Jantung"], correct: 0 },
+        { q: "Gangguan kecemasan disebut?", a: ["Anxiety disorder", "Flu", "Depresi ringan"], correct: 0 },
+        { q: "Empati artinya?", a: ["Merasa orang lain", "Marah", "Mengabaikan"], correct: 0 },
+        { q: "Psikologi perkembangan mempelajari?", a: ["Perubahan manusia", "Batu", "Gunung"], correct: 0 },
+        { q: "Memori jangka pendek disebut?", a: ["Short-term memory", "Long-term memory", "Insting"], correct: 0 },
+        { q: "Trauma biasanya berasal dari?", a: ["Pengalaman buruk", "Liburan", "Makan enak"], correct: 0 },
+        { q: "Freud membagi kepribadian menjadi?", a: ["Id, Ego, Superego", "Mata, Hati, Otak", "Sensor"], correct: 0 },
+        { q: "Depresi ditandai dengan?", a: ["Sedih berkepanjangan", "Senang terus", "Lapar"], correct: 0 },
+        { q: "Psikologi sosial mempelajari?", a: ["Interaksi sosial", "Bintang", "Robot"], correct: 0 },
+        { q: "Reinforcement dalam behaviorisme berarti?", a: ["Penguatan perilaku", "Menghapus memori", "Tidur"], correct: 0 },
+        { q: "Kecerdasan emosional disebut?", a: ["EQ", "IQ", "BQ"], correct: 0 },
+      ];
+
+      function loadQuiz() {
+        if (index >= quiz.length) {
+          document.getElementById("question").innerText = "🎉 Quiz Selesai!";
+          document.getElementById("options").innerHTML = "";
+          document.getElementById("result").innerText =
+            "Score kamu: " + score + "/" + quiz.length;
+          return;
+        }
+
+        document.getElementById("question").innerText =
+          index + 1 + ". " + quiz[index].q;
+
+        let html = "";
+
+        for (let i = 0; i < quiz[index].a.length; i++) {
+          html += `
+      <button onclick="checkAnswer(${i})"
+      class="block w-full bg-white/10 border border-white/10 p-3 rounded-xl hover:bg-white hover:text-black transition-all duration-300 hover:scale-[1.02]">
+        ${quiz[index].a[i]}
+      </button>
+    `;
+        }
+
+        document.getElementById("options").innerHTML = html;
+      }
+
+      function checkAnswer(i) {
+        if (i === quiz[index].correct) {
+          document.getElementById("result").innerText = "🎉 Benar!";
+          document.getElementById("result").className =
+            "text-green-400 mt-5 font-bold text-lg";
+          score++;
+        } else {
+          document.getElementById("result").innerText = "❌ Salah!";
+          document.getElementById("result").className =
+            "text-red-400 mt-5 font-bold text-lg";
+        }
+
+        setTimeout(() => {
+          index++;
+          document.getElementById("result").innerText = "";
+          loadQuiz();
+        }, 900);
+      }
+
+      loadQuiz();
+    </script>
+  </body>
+</html>
